@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Ai Text Query</h1>
+        <form action="{%url 'text_generator'  %}" method="post">
+            {% csrf_token %}
+            <label for="prompt" class="form-label">Enter your prompt:</label>
+            <textarea id="prompt" name="prompt" class="form-control"></textarea>
+            <br>
+            <input type="submit" value="Send" class="form-control">
+        </form>
+        <div class="card">
+            <h1>Response</h1>
+        {% if response %}
+            <p>{{response}}</p>
+        {% endif %}
+        </div>
+        
+    </div>
+</body>
+</html>
